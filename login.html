@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In & Register — Stackly Recruitment Agency</title>
+  <meta name="description" content="Log in to your Stackly account to access job listings, track applications, and manage your recruitment activities." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles2.css" />
+  <link rel="stylesheet" href="mobile.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      --card-bg: #ffffff;
+      --panel-bg: #f8fafc;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f4f8;
+      padding: 30px 15px;
+      position: relative;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Abstract modern background shapes */
+    .bg-shape {
+      position: absolute;
+      border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
+      filter: blur(60px);
+      z-index: 0;
+      opacity: 0.6;
+    }
+    .shape-1 {
+      width: 600px;
+      height: 600px;
+      background: #bfdbfe;
+      top: -200px;
+      left: -100px;
+    }
+    .shape-2 {
+      width: 500px;
+      height: 500px;
+      background: #fed7aa;
+      bottom: -150px;
+      right: -50px;
+    }
+
+    .split-container {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 680px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Brand Sidebar Panel Design */
+    .login-sidebar {
+      background: var(--primary-gradient);
+      padding: 48px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .login-sidebar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/></svg>');
+      opacity: 0.5;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: max-content;
+    }
+
+    .sidebar-infobox h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 24px 0 16px;
+      color: #ffffff;
+    }
+
+    .sidebar-infobox p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Form Area Workspace */
+    .login-card-area {
+      padding: 54px 64px;
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .role-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .role-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #ffffff;
+    }
+    .role-card:hover {
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+    }
+    .role-card.selected {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .role-card i {
+      font-size: 1.5rem;
+      color: #64748b;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .role-card.selected i {
+      color: #3b82f6;
+    }
+    .role-card span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .role-card.selected span {
+      color: #2563eb;
+    }
+
+    .password-toggle-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-toggle-wrap .form-control {
+      padding-right: 48px !important;
+      width: 100%;
+    }
+    .password-toggle-wrap .toggle-pw {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent !important;
+      border: none !important;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 12px;
+      font-size: 1.1rem;
+      z-index: 5;
+    }
+    .password-toggle-wrap .toggle-pw:hover {
+      color: #475569;
+    }
+
+    .hidden-panel {
+      display: none;
+    }
+
+    .alert-banner {
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .split-container {
+        grid-template-columns: 1fr;
+      }
+      .login-sidebar {
+        display: none;
+      }
+      .login-card-area {
+        padding: 40px 24px;
+      }
+    }
+
+    .password-toggle-wrap .toggle-pw {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent !important;
+      border: none !important;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 8px;
+      font-size: 1.1rem;
+      z-index: 10; /* Ensures the icon floats on top of the input field */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-page">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="split-container">
+      
+      <div class="login-sidebar">
+        <div class="brand-pill">
+          <i class="fas fa-circle-notch fa-spin" style="color: #fb923c;"></i> Stackly Intelligence Active
+        </div>
+        
+        <div class="sidebar-infobox">
+          <h2>Accelerate Your Recruitment Goals.</h2>
+          <p>Gain unhindered entry to your tailored ecosystem workspaces. Manage live listings, check pipeline profiles, or coordinate dynamic recruitment tasks seamlessly.</p>
+        </div>
+
+        <p style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin: 0;">&copy; 2026 Stackly Inc. All rights reserved.</p>
+      </div>
+
+      <div class="login-card-area">
+        <div style="margin-bottom: 28px;">
+          <a href="index.html" style="display: inline-block; margin-bottom: 16px;">
+            <img src="assest/Stackly-logo-Blue.webp" alt="stackly" class="logo-img" style="height: 36px; object-fit: contain;">
+          </a>
+          <h3 id="panelTitle" style="font-size: 1.6rem; font-weight: 700; color: #0f172a; margin: 0;">Sign In to Your Account</h3>
+        </div>
+
+        <div id="validationAlert" class="alert-banner">
+          <i class="fas fa-exclamation-triangle"></i>
+          <span id="alertText">Invalid credentials provided.</span>
+        </div>
+
+        <div id="signInContainer">
+          <p style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 12px;">Select Workspace Role</p>
+          <div class="role-cards">
+            <div class="role-card selected" id="roleUserLogin" onclick="selectRole('user', 'Login')">
+              <i class="fas fa-user"></i>
+              <span>Job Seeker</span>
+            </div>
+            <div class="role-card" id="roleAdminLogin" onclick="selectRole('admin', 'Login')">
+              <i class="fas fa-user-shield"></i>
+              <span>Admin / HR</span>
+            </div>
+          </div>
+
+          <form id="loginForm" onsubmit="handleAuthentication(event, 'Login')" novalidate>
+            <input type="hidden" id="roleLoginVal" name="role" value="user" />
+            
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="email" class="form-control" placeholder="example@gmail.com" required />
+            </div>
+            
+            <div class="form-group">
+              <label>Password *</label>
+              <div class="password-toggle-wrap">
+                <input type="password" id="password" class="form-control" placeholder="Enter password" required />
+                <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('password', this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:.88rem; cursor:pointer; color: #475569;">
+                <input type="checkbox" id="rememberLogin" style="accent-color:#3b82f6;" required /> Remember this terminal *
+              </label>
+              <a href="404.html" style="font-size:.88rem; color:#3b82f6; font-weight:600; text-decoration: none;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full btn-lg" style="justify-content:center; background: #3b82f6; border: none; padding: 14px;">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+          </form>
+          
+          <p style="font-size:.88rem; color:#64748b; margin-top: 24px;">New to Stackly? <a href="#" onclick="switchPanel('register')" style="color:#3b82f6; font-weight:600; text-decoration: none;">Create Account</a></p>
+        </div>
+
+        <div id="registerContainer" class="hidden-panel">
+          <form id="registerForm" onsubmit="handleAuthentication(event, 'Register')" novalidate>
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="regName" class="form-control" placeholder="John Doe" required />
+            </div>
+
+            <p style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #64748b; margin-bottom: 12px;">Choose Registered System Assignment *</p>
+            <div class="role-cards">
+              <div class="role-card selected" id="roleUserRegister" onclick="selectRole('user', 'Register')">
+                <i class="fas fa-user"></i>
+                <span>Job Seeker</span>
+              </div>
+              <div class="role-card" id="roleAdminRegister" onclick="selectRole('admin', 'Register')">
+                <i class="fas fa-user-shield"></i>
+                <span>Admin / HR</span>
+              </div>
+            </div>
+            <input type="hidden" id="roleRegisterVal" name="role" value="user" />
+
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="example@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label>Create Account Password *</label>
+              <div class="password-toggle-wrap">
+                <input type="password" id="regPassword" class="form-control" placeholder="6+ chars (letter, number, symbol)" required />
+                <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('regPassword', this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Confirm Account Password *</label>
+              <div class="password-toggle-wrap">
+                <input type="password" id="confirmPassword" class="form-control" placeholder="Re-type your password" required />
+                <button type="button" class="toggle-pw" onclick="togglePasswordVisibility('confirmPassword', this)"><i class="fas fa-eye"></i></button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; margin-bottom:24px;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:.88rem; cursor:pointer; color: #475569;">
+                <input type="checkbox" id="rememberReg" style="accent-color:#3b82f6;" required /> Remember this terminal *
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full btn-lg" style="justify-content:center; background: #3b82f6; border: none; padding: 14px;">
+              <i class="fas fa-user-plus"></i> Initialize Account
+            </button>
+          </form>
+
+          <p style="font-size:.88rem; color:#64748b; margin-top: 24px;">Already registered? <a href="#" onclick="switchPanel('login')" style="color:#3b82f6; font-weight:600; text-decoration: none;">Login</a></p>
+        </div>
+
+        <div style="text-align:center; margin-top:24px; border-top:1px solid #e2e8f0; padding-top:20px;">
+          <a href="index.html" style="font-size: 0.9rem; color: #64748b; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;"><i class="fas fa-arrow-left"></i> Go to Home Page</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    function switchPanel(panel) {
+      const signInBox = document.getElementById('signInContainer');
+      const registerBox = document.getElementById('registerContainer');
+      const title = document.getElementById('panelTitle');
+      hideAlert();
+
+      if (panel === 'register') {
+        signInBox.classList.add('hidden-panel');
+        registerBox.classList.remove('hidden-panel');
+        title.textContent = 'Create Account';
+      } else {
+        registerBox.classList.add('hidden-panel');
+        signInBox.classList.remove('hidden-panel');
+        title.textContent = 'Sign In to Your Account';
+      }
+    }
+
+    function selectRole(role, section) {
+      document.getElementById('role' + section + 'Val').value = role;
+      document.getElementById('roleUser' + section).classList.toggle('selected', role === 'user');
+      document.getElementById('roleAdmin' + section).classList.toggle('selected', role === 'admin');
+    }
+
+    function togglePasswordVisibility(inputId, buttonElement) {
+      const inputField = document.getElementById(inputId);
+      const icon = buttonElement.querySelector('i');
+      
+      if (inputField.type === 'password') {
+        inputField.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        inputField.type = 'password';
+        icon.className = 'fas fa-eye';
+      }
+    }
+
+    function showAlert(text) {
+      const banner = document.getElementById('validationAlert');
+      document.getElementById('alertText').textContent = text;
+      banner.style.display = 'flex';
+    }
+
+    function hideAlert() {
+      document.getElementById('validationAlert').style.display = 'none';
+    }
+
+    function validateCredentials(email, password, checkCheckbox, checkboxId) {
+      if (!email.toLowerCase().endsWith('@gmail.com')) {
+        showAlert('Authentication error: Email account must terminate with @gmail.com');
+        return false;
+      }
+
+      if (password.length < 6) {
+        showAlert('Security policy error: Password length must contain 6 or more characters.');
+        return false;
+      }
+
+      const hasLetter = /[a-zA-Z]/.test(password);
+      const hasNumber = /[0-9]/.test(password);
+      const hasSpecial = /[^a-zA-Z0-9]/.test(password);
+
+      if (!hasLetter || !hasNumber || !hasSpecial) {
+        showAlert('Complexity rules unmatched: Password must feature at least 1 alphabet, 1 numeric digit, and 1 special symbol.');
+        return false;
+      }
+
+      const isChecked = document.getElementById(checkboxId).checked;
+      if (checkCheckbox && !isChecked) {
+        showAlert('Terminal Verification: You must agree to remember this terminal layout to establish access configuration.');
+        return false;
+      }
+
+      return true;
+    }
+
+    function handleAuthentication(event, section) {
+      event.preventDefault();
+      hideAlert();
+
+      const chosenRole = document.getElementById('role' + section + 'Val').value;
+      const targetDashboard = (chosenRole === 'admin') ? 'admin-dashboard.html' : 'user-dashboard.html';
+
+      if (section === 'Login') {
+        const emailInput = document.getElementById('email').value.trim();
+        const passwordInput = document.getElementById('password').value;
+
+        if (!emailInput || !passwordInput) {
+          showAlert('Please populate all missing form criteria fields.');
+          return;
+        }
+
+        if (validateCredentials(emailInput, passwordInput, true, 'rememberLogin')) {
+          const derivedName = emailInput.split('@')[0];
+          localStorage.setItem('stackly_user_name', derivedName.charAt(0).toUpperCase() + derivedName.slice(1));
+          localStorage.setItem('stackly_user_email', emailInput);
+          window.location.href = targetDashboard;
+        }
+
+      } else if (section === 'Register') {
+        const nameInput = document.getElementById('regName').value.trim();
+        const emailInput = document.getElementById('regEmail').value.trim();
+        const passwordInput = document.getElementById('regPassword').value;
+        const confirmInput = document.getElementById('confirmPassword').value;
+
+        if (!nameInput || !emailInput || !passwordInput || !confirmInput) {
+          showAlert('Please fill in all details to initialize an account.');
+          return;
+        }
+
+        if (passwordInput !== confirmInput) {
+          showAlert('Password mismatch detected. Please check confirmation field.');
+          return;
+        }
+
+        if (validateCredentials(emailInput, passwordInput, true, 'rememberReg')) {
+          localStorage.setItem('stackly_user_name', nameInput);
+          localStorage.setItem('stackly_user_email', emailInput);
+          window.location.href = targetDashboard;
+        }
+      }
+    }
+
+    function togglePasswordVisibility(inputId, buttonElement) {
+      const inputField = document.getElementById(inputId);
+      const icon = buttonElement.querySelector('i');
+      
+      if (!inputField || !icon) return;
+
+      if (inputField.type === 'password') {
+        inputField.setAttribute('type', 'text');
+        icon.className = 'fas fa-eye-slash';
+      } else {
+        inputField.setAttribute('type', 'password');
+        icon.className = 'fas fa-eye';
+      }
+    }
+
+    
+  </script>
+</body>
+
+</html>

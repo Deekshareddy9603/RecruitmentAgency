@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly Recruitment Client Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* ==========================================================================
+           ROOT VARIABLES & RESET (Stackly Recruitment Premium Corporate Theme)
+           ========================================================================== */
+        :root {
+            --sidebar-bg: #0f172a;       /* Dark Navy Slate */
+            --main-bg: #f8fafc;          /* Light Gray-White */
+            --card-bg: #ffffff;          /* Pure White */
+            --text-dark: #1e293b;        /* Deep Charcoal text */
+            --text-muted: #64748b;       /* Cool Muted Grey */
+            --primary-blue: #2563eb;    /* Stackly Vibrant Blue */
+            --primary-hover: #1d4ed8;   /* Interactive Mid Blue */
+            --primary-light: #eff6ff;   /* Light Sky Tint */
+            --border-color: #e2e8f0;     /* Border Frame color */
+            --success: #10b981;          /* Selection Emerald Green */
+            --warning: #f59e0b;          /* Pipeline Amber Warning */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--main-bg);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ==========================================================================
+           MAIN LAYOUT CORES
+           ========================================================================== */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* --- SIDEBAR PANEL REMODEL --- */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand i {
+            font-size: 24px;
+            color: var(--primary-blue);
+        }
+
+        .brand span {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sidebar Tabs */
+        .menu-list {
+            list-style: none;
+            padding: 20px 0;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .menu-item {
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 24px;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .menu-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary-blue);
+        }
+
+        .badge {
+            background: var(--primary-blue);
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        /* --- SIDEBAR BOTTOM LOGOUT BOX --- */
+        .sidebar-logout-box {
+            padding: 20px 24px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-logout-box .logout-btn-full {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #94a3b8;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: color 0.2s ease;
+            padding: 5px 0;
+        }
+
+        .sidebar-logout-box .logout-btn-full:hover {
+            color: #f87171;
+        }
+
+        /* --- MAIN PANELS VIEW WINDOW --- */
+        .main-content {
+            flex-grow: 1;
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- TOP BAR HEADER FLEXBOX --- */
+        .top-header {
+            background: var(--card-bg);
+            padding: 15px 40px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left-cluster {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 50%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .search-wrapper {
+            position: relative;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            background: #f8fafc;
+            font-size: 14px;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* RIGHT SIDE PROFILE CONTAINER */
+        .header-user-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px;
+        }
+
+        .header-user-box .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .header-user-box .user-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .header-user-box .user-details p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* View Pad wrapper */
+        .content-body {
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           DYNAMIC MAIN CONTENT VIEWS
+           ========================================================================== */
+        .view-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+
+        .panel-heading h1 {
+            font-size: 26px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .panel-heading p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* --- STYLISH BUTTON ARCHITECTURES --- */
+        .btn-action {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s ease, transform 0.1s ease;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-action:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        /* Global Vibrant Blue Styling Modifier For Specific User Buttons */
+        .btn-blue-override {
+            background: var(--primary-blue) !important;
+            color: #ffffff !important;
+            border: 1px solid var(--primary-blue) !important;
+        }
+        .btn-blue-override:hover {
+            background: var(--primary-hover) !important;
+        }
+
+        /* --- METRIC CARDS --- */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .card-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .card-info h3 {
+            font-size: 26px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .card-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* --- GRAPH CHART WRAPPERS --- */
+        .chart-box-container {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            width: 100%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .chart-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-box-container h3 {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+
+        /* --- DATA TABLES LAYOUT --- */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+
+        th {
+            background: #f8fafc;
+            padding: 14px 24px;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pill.active { background: #dcfce7; color: #15803d; }
+        .status-pill.pending { background: #fef3c7; color: #b45309; }
+
+        .split-media-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .media-text-content {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .media-text-content h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .media-text-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .media-graphic {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- SYSTEM PREVIEW CARD FORMAT --- */
+        .info-preview-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .preview-details h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .preview-details p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Mobile Responsive Backdrop Overlay */
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(2px);
+            z-index: 99;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE MOBILE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .split-media-box { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .top-header { padding: 15px 20px; }
+            .mobile-toggle { display: block; }
+            .search-wrapper { max-width: 170px; }
+            .search-wrapper input { padding: 8px 10px 8px 32px; font-size: 13px; }
+            .search-wrapper i { left: 12px; }
+            .header-user-box .user-details { display: none; }
+            
+            .panel-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .panel-heading .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-preview-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .info-preview-row .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .sidebar { 
+                position: fixed; 
+                left: -260px; 
+                top: 0; 
+                bottom: 0; 
+                height: 100vh; 
+                box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            }
+            .sidebar.open { left: 0; }
+            .sidebar-backdrop.show-backdrop { display: block; }
+            
+            .content-body { padding: 20px; }
+            .metrics-grid { grid-template-columns: 1fr; gap: 16px; }
+            .panel-heading h1 { font-size: 22px; }
+            .canvas-wrapper { height: 240px; }
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar-backdrop" id="menuBackdrop" onclick="toggleMobileSidebar()"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar" id="sidebarPanel">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <span>Stackly Talent</span>
+                </div>
+                
+                <ul class="menu-list">
+                    <li class="menu-item active" onclick="switchTab('projects', this)">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Recruitment Overview</span>
+                    </li>
+                    <li class="menu-item" onclick="switchTab('usage', this)">
+                        <i class="fa-solid fa-user-check"></i>
+                        <span>Sourcing &amp; Pipeline</span>
+                    </li>
+                    <li class="menu-item" onclick="switchTab('billing', this)">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Agency Invoices</span>
+                    </li>
+                    <li class="menu-item" onclick="switchTab('support', this)">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Account Support</span>
+                        <span class="badge">1 Active</span>
+                    </li>
+                    <li class="menu-item" onclick="switchTab('interviews', this)">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Interviews Tracker</span>
+                        <span class="badge" style="background:var(--success)">4 Today</span>
+                    </li>
+                    <li class="menu-item" onclick="switchTab('requisitions', this)">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Active Job Orders</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-logout-box">
+                <button class="logout-btn-full" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left-cluster">
+                    <div class="mobile-toggle" onclick="toggleMobileSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search candidates, requisitions, invoices...">
+                    </div>
+                </div>
+
+                <div class="header-user-box">
+                    <div class="user-avatar" id="avatarLetter">C</div>
+                    <div class="user-details">
+                        <h4 id="profileName">Hiring Manager</h4>
+                        <p id="profileEmail">hr@stacklycompany.com</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <div id="panel-projects" class="view-panel active-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Recruitment Overview</h1>
+                            <p>Track candidate interview pipelines, offer acceptances, and fulfillment metrics.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-cloud-arrow-down"></i> Download Briefing</button>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="card">
+                            <div class="card-info"><p>Active Job Openings</p><h3>6 Positions</h3></div>
+                            <div class="card-icon-box" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-briefcase"></i></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-info"><p>Placements Made</p><h3>14 / 20 Target</h3></div>
+                            <div class="card-icon-box" style="background:#ecfdf5;color:#10b981;"><i class="fa-solid fa-user-tie"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="split-media-box">
+                        <div class="media-text-content">
+                            <div>
+                                <h3>Agency Delivery Briefing</h3>
+                                <p>Our dedicated recruitment consultants have successfully completed initial telephone screenings for the Senior Web Developer vacancy. 5 premium profiles have been submitted to your pipeline tab below.</p>
+                                <p>The technical panel loop interviews are scheduled to progress this coming Friday morning as coordinated with your team availability settings.</p>
+                            </div>
+                            <button class="btn-action btn-blue-override" onclick="redirectTo404()"><i class="fa-solid fa-calendar-day"></i> Sync Friday Calendar</button>
+                        </div>
+                        <div class="media-graphic">
+                            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=80" class="image-placeholder" alt="Recruitment Interview Team">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-usage" class="view-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Sourcing &amp; Pipeline Performance</h1>
+                            <p>Live summary of resume screens, shortlists, and technical test evaluation distributions.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-filter"></i> Adjust Source Criteria</button>
+                    </div>
+
+                    <div class="chart-box-container">
+                        <div class="chart-box-header">
+                            <h3>Weekly Resume Submissions &amp; Sourcing Flow</h3>
+                            <button class="btn-action btn-blue-override" onclick="redirectTo404()"><i class="fa-solid fa-arrow-rotate-right"></i> Refresh Sourcing</button>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="usageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-billing" class="view-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Agency Invoices &amp; Placement Fees</h1>
+                            <p>Review standard retainer schedules, project placement fees, and itemized account cycles.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-receipt"></i> Export Billing History</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Invoice Ref ID</th><th>Candidate Focus</th><th>Fee Amount</th><th>Status</th><th>Verification</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>#SR-INV-2026-04</strong></td><td>Full Stack Dev Placement</td><td>$4,500.00</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn-action btn-blue-override" style="padding:5px 10px; font-size:12px;" onclick="redirectTo404()">Pay Now</button></td></tr>
+                                <tr><td><strong>#SR-INV-2026-03</strong></td><td>UI/UX Designer Placement</td><td>$3,800.00</td><td><span class="status-pill active">Settled</span></td><td><button class="btn-action btn-blue-override" style="padding:5px 10px; font-size:12px;" onclick="redirectTo404()"><i class="fa-solid fa-file-pdf"></i> PDF</button></td></tr>
+                                <tr><td><strong>#SR-INV-2026-02</strong></td><td>DevOps Architect Retainer</td><td>$5,000.00</td><td><span class="status-pill active">Settled</span></td><td><button class="btn-action btn-blue-override" style="padding:5px 10px; font-size:12px;" onclick="redirectTo404()"><i class="fa-solid fa-file-pdf"></i> PDF</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="panel-support" class="view-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Account Support Helpdesk</h1>
+                            <p>Get in immediate contact with your dedicated Stackly talent acquisition manager.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-plus"></i> Create Urgent Ticket</button>
+                    </div>
+
+                    <div class="info-preview-row">
+                        <div class="preview-details">
+                            <h4>Active Help Ticket: #TK-8831</h4>
+                            <p>Updating base salary bands and health benefits options for QA Specialist contract drafts.</p>
+                        </div>
+                        <button class="btn-action btn-blue-override" onclick="redirectTo404()"><i class="fa-solid fa-bolt"></i> Escalate SLA</button>
+                    </div>
+
+                    <div class="split-media-box">
+                        <div class="chart-box-container">
+                            <h3>Average Time-to-Hire Resolution Framework (Days)</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="supportChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="media-text-content">
+                            <div>
+                                <h3>Dedicated Recruitment SLA Status</h3>
+                                <p>Your subscription guarantees an account manager response within 4 hours for urgent candidate offer processing or requisition modifications.</p>
+                            </div>
+                            <button class="btn-action btn-blue-override" onclick="redirectTo404()"><i class="fa-solid fa-comment-dots"></i> Ping Manager</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-interviews" class="view-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Scheduled Interviews Dashboard</h1>
+                            <p>Monitor live interview slots, applicant matching scores, and feedback response timelines.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-calendar-plus"></i> Add Evaluation Slot</button>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="card">
+                            <div class="card-info"><p>Interviews Scheduled</p><h3>8 Profiles</h3></div>
+                            <div class="card-icon-box" style="background:#eff6ff;color:#2563eb;"><i class="fa-solid fa-video"></i></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-info"><p>Feedback Overdue</p><h3>2 Actions</h3></div>
+                            <div class="card-icon-box" style="background:#fef3c7;color:#b45309;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        </div>
+                    </div>
+                    <div class="chart-box-container">
+                        <h3>Candidate Match Distribution Breakdown</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="pipelineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-requisitions" class="view-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h1>Active Job Orders &amp; Open Requisitions</h1>
+                            <p>Track recruiter allocation intensity fields, target close windows, and candidate sourcing targets.</p>
+                        </div>
+                        <button class="btn-action" onclick="redirectTo404()"><i class="fa-solid fa-square-plus"></i> Submit New Requisition</button>
+                    </div>
+                    <div class="chart-box-container">
+                        <h3>Recruiting Allocation Effort Matrix (Monthly Applications Sourced)</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="tokenChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr><th>Job Requisition Title</th><th>Opened Date</th><th>Priority Index</th><th>Pipeline Status</th><th>Control</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Lead Backend Architect (Node.js)</strong></td><td>May 10, 2026</td><td>High Priority</td><td><span class="status-pill active">Active Sourcing</span></td><td><button class="btn-action btn-blue-override" style="padding:5px 10px; font-size:12px;" onclick="redirectTo404()">Modify</button></td></tr>
+                                <tr><td><strong>Senior Frontend Developer (React)</strong></td><td>Jun 02, 2026</td><td>Medium</td><td><span class="status-pill active">Active Sourcing</span></td><td><button class="btn-action btn-blue-override" style="padding:5px 10px; font-size:12px;" onclick="redirectTo404()">Modify</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedName = localStorage.getItem('stackly_user_name') || "Stackly Corporate Client";
+        const savedEmail = localStorage.getItem('stackly_user_email') || "hr@stacklyclient.com";
+
+        document.getElementById('profileName').innerText = savedName;
+        document.getElementById('profileEmail').innerText = savedEmail;
+        document.getElementById('avatarLetter').innerText = savedName.trim().charAt(0).toUpperCase();
+
+        initClientCharts();
+    });
+
+    function toggleMobileSidebar() {
+        const sidebar = document.getElementById('sidebarPanel');
+        const backdrop = document.getElementById('menuBackdrop');
+        
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('show-backdrop');
+    }
+
+    function switchTab(panelId, menuElement) {
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active-panel'));
+        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+
+        document.getElementById(`panel-${panelId}`).classList.add('active-panel');
+        menuElement.classList.add('active');
+
+        if (window.innerWidth <= 768) {
+            toggleMobileSidebar();
+        }
+    }
+
+    function handleLogout() {
+        localStorage.clear();
+        window.location.href = 'login.html';
+    }
+
+    function redirectTo404() {
+        window.location.href = '404.html';
+    }
+
+    function initClientCharts() {
+        // 1. Sourcing Line Graph layout
+        new Chart(document.getElementById('usageChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Resumes Sourced & Vetted',
+                    data: [14, 25, 19, 32, 28, 8, 12],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.05)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 2. Bar Layout — Time To Hire Speed frameworks
+        new Chart(document.getElementById('supportChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Executive Tier', 'Technical Core', 'General Staff'],
+                datasets: [{
+                    label: 'Avg Selection Lifecycle (Days)',
+                    data: [45, 24, 14],
+                    backgroundColor: '#0f172a'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 3. Doughnut Layout — Candidate Match Distribution
+        new Chart(document.getElementById('pipelineChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Technical Clearance', 'Manager Panel Screening', 'HR Profile Offer Review'],
+                datasets: [{
+                    data: [50, 30, 20],
+                    backgroundColor: ['#2563eb', '#0f172a', '#93c5fd']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 4. Line Layout — Recruiting Allocation Sourced metrics
+        new Chart(document.getElementById('tokenChart'), {
+            type: 'line',
+            data: {
+                labels: ['March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Active Pipeline Sourced Submissions',
+                    data: [110, 145, 130, 185],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+    </script>
+</body>
+</html>
